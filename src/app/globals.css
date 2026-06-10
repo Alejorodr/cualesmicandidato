@@ -1,0 +1,89 @@
+@import "../../tokens.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base reset ────────────────────────────────────────────── */
+html {
+  overflow-x: clip;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-inline: max(0px, env(safe-area-inset-left));
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+}
+
+/* ── Typography base ───────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-style: normal;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Focus rings ───────────────────────────────────────────── */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Tabular numerics for data ─────────────────────────────── */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+/* ── Rule hairline ─────────────────────────────────────────── */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-rule);
+}
+
+/* ── Selection ─────────────────────────────────────────────── */
+::selection {
+  background-color: oklch(88% 0.10 72);
+  color: var(--color-ink);
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 150ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+  }
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-paper-2); }
+::-webkit-scrollbar-thumb { background: var(--color-rule); border-radius: var(--radius-full); }
+
+/* ── Area colour utilities ─────────────────────────────────── */
+.area-economia    { background-color: var(--color-area-economia); }
+.area-salud       { background-color: var(--color-area-salud); }
+.area-educacion   { background-color: var(--color-area-educacion); }
+.area-seguridad   { background-color: var(--color-area-seguridad); }
+.area-estado      { background-color: var(--color-area-estado); }
+.area-ambiente_campo { background-color: var(--color-area-ambiente); }
+.area-cierre      { background-color: var(--color-area-cierre); }

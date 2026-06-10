@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Area {
+  economia
+  salud
+  educacion
+  seguridad
+  estado
+  ambiente_campo
+  cierre
+}
+
+enum Direction {
+  left
+  right
+  down
+}
+
+enum Compliance {
+  alto
+  parcial
+  bajo
+  sin_informacion
+}
+
+model Question {
+  id        String   @id @default(cuid())
+  order     Int      @unique
+  text      String
+  context   String   @default("")
+  area      Area
+  options   Option[]
+  responses Response[]
+  createdAt DateTime @default(now())
+
+  @@map("questions")
+}
+
+model Option {
+  id                  String    @id @default(cuid())
+  questionId          String
+  text                String
+  cepedaScore         Int       // -1, 0, 1, 2
+  espriellaScore      Int       // -1, 0, 1, 2
+  direction           Direction
+  cepedaExplanation   String
+  espriellaExplanation String
+  isNeutral           Boolean   @default(false)
+  order               Int
+  question            Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  responses           Response[]
+  createdAt           DateTime  @default(now())
+
+  @@map("options")
+}
+
+model SurveySession {
+  id          String     @id @default(cuid())
+  completed   Boolean    @default(false)
+  responses   Response[]
+  result      Result?
+  createdAt   DateTime   @default(now())
+  completedAt DateTime?
+
+  @@map("survey_sessions")
+}
+
+model Response {
+  id         String        @id @default(cuid())
+  sessionId  String
+  questionId String
+  optionId   String
+  createdAt  DateTime      @default(now())
+  session    SurveySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  question   Question      @relation(fields: [questionId], references: [id])
+  option     Option        @relation(fields: [optionId], references: [id])
+
+  @@unique([sessionId, questionId])
+  @@map("responses")
+}
+
+model Result {
+  id               String        @id @default(cuid())
+  sessionId        String        @unique
+  cepedaTotal      Int
+  espriellaTotal   Int
+  cepedaPercent    Float
+  espriellaPercent Float
+  winner           String
+  areaResults      Json
+  createdAt        DateTime      @default(now())
+  session          SurveySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@map("results")
+}
+
+model Source {
+  id          String   @id @default(cuid())
+  title       String
+  url         String?
+  description String
+  area        Area?
+  createdAt   DateTime @default(now())
+
+  @@map("sources")
+}
