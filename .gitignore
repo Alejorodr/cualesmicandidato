@@ -39,3 +39,5 @@ skills-lock.json
 .idea/
 *.swp
 *.swo
+
+.vercel
